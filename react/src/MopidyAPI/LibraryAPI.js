@@ -1,7 +1,7 @@
 import BaseAPI from "./BaseAPI";
 
 import PREVAL from "preval.macro";
-const SERVER_IP = PREVAL`module.exports = process.env.NODE_ENV === "production" ? "" : "http://raspberrypi.fritz.box:8080"`;
+const SERVER_IP = PREVAL`module.exports = process.env.NODE_ENV === "production" ? "" : "http://localhost:8080"`;
 
 /** 
  * Mopidy reference object

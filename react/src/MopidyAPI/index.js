@@ -9,7 +9,7 @@ import { handleMpdEvent, handleServerEvent, handleSocketEvent } from "./EventHan
 // Creat instance of Mopidy API class
 const MPD_ARGS = PREVAL`module.exports = {
     autoConnect: false,
-    webSocketUrl: process.env.NODE_ENV === "production" ? undefined : "ws://raspberrypi.fritz.box:8080/mopidy/ws/"
+    webSocketUrl: process.env.NODE_ENV === "production" ? undefined : "ws://localhost:8080/mopidy/ws/"
 };`
 export const mopidy = new Mopidy(MPD_ARGS);
 
