@@ -194,16 +194,16 @@ class LibraryAPI extends BaseAPI {
         mpdArtists.sort((a,b) => a.name.length - b.name.length);
 
         // check if shortest name included in all other names
-        let i=1;
-        for(i=1; i<mpdArtists.length; i++) {
-            if(!mpdArtists[i].name.includes(mpdArtists[0].name)) break;
+        for (let i = 1; i < mpdArtists.length; i++) {
+            if (!mpdArtists[i].name.includes(mpdArtists[0].name)) {
+                return {
+                    name: "Various Artists",
+                    uri: "",
+                };
+            }
         }
-        if(i === mpdArtists.length) return mpdArtists[0];
 
-        return {
-            name: "Various Artists",
-            uri: ""
-        };
+        return mpdArtists[0];
     }
 
     /**
