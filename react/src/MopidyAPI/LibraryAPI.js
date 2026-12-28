@@ -207,7 +207,18 @@ class LibraryAPI extends BaseAPI {
     }
 
     /**
-     * 
+     * @param {mpd_track} mpdTrack
+     */
+    getYearFromTrack(mpdTrack) {
+        if (!(typeof mpdTrack.date === "string") || mpdTrack.date.length < 4) {
+            return "";
+        }
+
+        return mpdTrack.date.slice(0, 4);
+    }
+
+    /**
+     *
      * @param {mpd_album} mpdAlbum
      * @param {mpd_track[]} mpdTracks
      * @param {mpd_image[]} mpdImages
@@ -223,12 +234,16 @@ class LibraryAPI extends BaseAPI {
             uri: mpdAlbum.uri,
             name: mpdAlbum.name,
             artistName: albumArtist ? albumArtist.name : "",
-            year: mpdTracks.length ? mpdTracks[0].date.slice(0,4) : "",
-            length: Math.floor(mpdTracks.reduce((l,t) => l+t.length, 0)/1000),
-            artist_uris: albumArtists.map(a => a.uri),
-            track_uris: mpdTracks.map(t => t.uri),
-            cover_uri: mpdImages.length ? `${SERVER_IP}${mpdImages[0].uri}` : null,
-        }
+            year: mpdTracks.length ? this.getYearFromTrack(mpdTracks[0]) : "",
+            length: Math.floor(
+                mpdTracks.reduce((l, t) => l + t.length, 0) / 1000,
+            ),
+            artist_uris: albumArtists.map((a) => a.uri),
+            track_uris: mpdTracks.map((t) => t.uri),
+            cover_uri: mpdImages.length
+                ? `${SERVER_IP}${mpdImages[0].uri}`
+                : null,
+        };
     }
 
     /**
@@ -243,14 +258,14 @@ class LibraryAPI extends BaseAPI {
             track_no: mpdTrack.track_no,
             disc_no: mpdTrack.disc_no,
             length: mpdTrack.length,
-            year: mpdTrack.date.slice(0,4),
+            year: this.getYearFromTrack(mpdTrack),
             artistName: mpdTrack.artists[0].name,
             albumName: mpdTrack.album.name,
             artist_uri: mpdTrack.artists[0].uri,
-            album_uri: mpdTrack.album.uri
-        }
+            album_uri: mpdTrack.album.uri,
+        };
     }
-    
+
     /**
      * Wrapper for mopidy.library.browse
      * @param {string} uri
