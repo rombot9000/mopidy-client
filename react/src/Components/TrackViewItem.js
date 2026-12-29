@@ -6,33 +6,47 @@ import { styled } from "@mui/material/styles";
 import useFormatedTime from "Hooks/useFormatedTime";
 //import useTrackIcon from "Hooks/useTrackIcon";
 
-//const StyledContainer = styled(Grid)(({ theme, playbackState }) => ({
+//const StyledContainer = styled(Grid, {
+//    shouldForwardProp: (prop) => prop !== "playbackState",
+//})(({ theme, playbackState }) => ({
 //    //backgroundColor: "white"
 //}));
 //
-//const StyledTrackNo = styled(Typography)(({ theme, playbackState }) => ({
+//const StyledTrackNo = styled(Typography, {
+//    shouldForwardProp: (prop) => prop !== "playbackState",
+//})(({ theme, playbackState }) => ({
 //    minWidth: theme.spacing(3),
 //    fontWeight: playbackState === "stopped" ? "lighter" : "normal",
 //}));
 //
-//const StyledName = styled(Typography)(({ theme, playbackState }) => ({
+//const StyledName = styled(Typography, {
+//    shouldForwardProp: (prop) => prop !== "playbackState",
+//})(({ theme, playbackState }) => ({
 //    fontWeight: playbackState === "stopped" ? "normal" : "bolder",
 //}));
 //
-//const StyledDuration = styled(Typography)(({ theme, playbackState }) => ({
+//const StyledDuration = styled(Typography, {
+//    shouldForwardProp: (prop) => prop !== "playbackState",
+//})(({ theme, playbackState }) => ({
 //    minWidth: theme.spacing(5),
 //    fontWeight: playbackState === "stopped" ? "lighter" : "normal",
 //}));
 //
-//const StyledCover = styled(Grid)(({ theme, playbackState, coverWidth }) => ({
+//const StyledCover = styled(Grid, {
+//    shouldForwardProp: (prop) => prop !== "playbackState" && prop !== "coverWidth",
+//})(({ theme, playbackState, coverWidth }) => ({
 //    maxWidth: coverWidth,
 //}));
 
-const StyledTrackName = styled(Typography)(({ theme, playbackState }) => ({
+const StyledTrackName = styled(Typography, {
+    shouldForwardProp: (prop) => prop !== "playbackState",
+})(({ theme, playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "normal" : "bolder",
 }));
 
-const StyledText = styled(Typography)(({ theme, playbackState }) => ({
+const StyledText = styled(Typography, {
+    shouldForwardProp: (prop) => prop !== "playbackState",
+})(({ theme, playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "lighter" : "normal",
 }));
 
@@ -125,4 +139,3 @@ const TrackViewItem = ({
 };
 
 export default TrackViewItem;
-

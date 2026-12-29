@@ -11,15 +11,21 @@ import useHeight from "Hooks/useHeight";
 import useScrollToIfActive from "Hooks/useScrollToIfActive";
 import StopPropagation from "./StopPropagation";
 
-const StyledCover = styled(Grid)(({ coverWidth }) => ({
+const StyledCover = styled(Grid, {
+    shouldForwardProp: (prop) => prop !== "coverWidth"
+})(({ coverWidth }) => ({
     maxWidth: coverWidth,
 }));
 
-const StyledTrackName = styled(Typography)(({ playbackState }) => ({
+const StyledTrackName = styled(Typography, {
+    shouldForwardProp: (prop) => prop !== "playbackState"
+})(({ playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "normal" : "bolder",
 }));
 
-const StyledText = styled(Typography)(({ playbackState }) => ({
+const StyledText = styled(Typography, {
+    shouldForwardProp: (prop) => prop !== "playbackState"
+})(({ playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "lighter" : "normal",
 }));
 
@@ -102,7 +108,7 @@ const TracklistItem = ({
                     {item.track.artistName}
                 </StyledText>
             </Grid>
-            <Grid ></Grid>
+            <Grid></Grid>
             <Grid size="auto">
                 {hover ? (
                     <StopPropagation>
@@ -126,4 +132,3 @@ const TracklistItem = ({
 };
 
 export default TracklistItem;
-

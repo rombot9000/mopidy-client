@@ -12,11 +12,15 @@ const StyledTypographyBreakWords = styled(Typography)({
     hyphens: "auto",
 });
 
-const StyledName = styled(StyledTypographyBreakWords)(({ playbackState }) => ({
+const StyledName = styled(StyledTypographyBreakWords, {
+    shouldForwardProp: (prop) => prop !== "playbackState",
+})(({ playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "normal" : "bolder",
 }));
 
-const StyledText = styled(StyledTypographyBreakWords)(({ playbackState }) => ({
+const StyledText = styled(StyledTypographyBreakWords, {
+    shouldForwardProp: (prop) => prop !== "playbackState",
+})(({ playbackState }) => ({
     fontWeight: playbackState === "stopped" ? "lighter" : "normal",
 }));
 

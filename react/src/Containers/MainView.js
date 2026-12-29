@@ -18,7 +18,9 @@ import AlbumDetailsModal from "./AlbumDetailsModal";
 import PlaybackCtrlBar from "./PlaybackCtrlBar";
 import SettingsModal from "./SettingsModal";
 
-const StyledTrackView = styled(TrackView)(({ theme, view }) => ({
+const StyledTrackView = styled(TrackView, {
+    shouldForwardProp: (prop) => prop !== "view",
+})(({ theme, view }) => ({
     position: "absolute",
     top: view.top,
     bottom: view.bottom,
@@ -27,7 +29,9 @@ const StyledTrackView = styled(TrackView)(({ theme, view }) => ({
     overflowX: "hidden",
 }));
 
-const StyledAlbumGrid = styled(AlbumGrid)(({ theme, view }) => ({
+const StyledAlbumGrid = styled(AlbumGrid, {
+    shouldForwardProp: (prop) => prop !== "view",
+})(({ theme, view }) => ({
     position: "absolute",
     top: 0,
     paddingTop: view.top + theme.spacingNumber(1),
@@ -49,7 +53,9 @@ const StyledAlbumSearchBar = styled(AlbumSearchBar)(({ theme }) => ({
     transform: "translate(-50%,0)",
 }));
 
-const StyledNotifyBar = styled(NotifyBar)(({ theme, view }) => ({
+const StyledNotifyBar = styled(NotifyBar, {
+    shouldForwardProp: (prop) => prop !== "view",
+})(({ theme, view }) => ({
     position: "absolute",
     bottom: view.bottom + theme.spacingNumber(1),
 }));
