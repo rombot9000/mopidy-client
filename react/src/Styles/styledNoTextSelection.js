@@ -1,15 +1,13 @@
 import styled from "@emotion/styled";
 
 /**
- * 
- * @param {import("react").ReactElement} element 
- * @returns 
+ *
+ * @param {import("react").ReactElement} element
+ * @returns
  */
-const styledNoTextSelection = (element) => styled(element)`
-    -moz-user-select: none; /* firefox */
-    -webkit-user-select:none; /* Safari */
-    -ms-user-select: none; /* IE*/
-    user-select: none; /* Standard syntax */
-`;
+const styledNoTextSelection = (element) => styled(element)({
+    userSelect: 'none',
+});
 
 export default styledNoTextSelection;
+

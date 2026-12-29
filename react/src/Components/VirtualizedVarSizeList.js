@@ -10,7 +10,6 @@ const StyledVarSizeList = styled(VariableSizeList)(({ theme }) => ({
     "&::-webkit-scrollbar": {
         display: "none",
     },
-    "-msOverflowStyle": "none",
 }));
 
 /**

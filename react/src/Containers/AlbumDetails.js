@@ -22,7 +22,6 @@ const StyledRootPaper = styled(Paper)(({ theme }) => ({
         "&::-webkit-scrollbar": {
             display: "none",
         },
-        "-msOverflowStyle": "none",
     },
 }));
 
@@ -65,8 +64,6 @@ const StyledAlbumTracks = styled(AlbumTracks)(({ theme }) => ({
         "&::-webkit-scrollbar": {
             display: "none",
         },
-        "-msOverflowStyle": "none",
-        "-webkit-overflow-scrolling": "auto",
     },
 }));
 

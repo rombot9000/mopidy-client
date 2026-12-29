@@ -9,9 +9,6 @@ import useTrackIcon from "Hooks/useTrackIcon";
 const StyledTypographyBreakWords = styled(Typography)({
     overflowWrap: "break-word",
     wordWrap: "break-word",
-    WebkitHyphens: "auto",
-    MsHyphens: "auto",
-    MozHyphens: "auto",
     hyphens: "auto",
 });
 

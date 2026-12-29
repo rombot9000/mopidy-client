@@ -55,8 +55,6 @@ const StyledTracklist = styled(Tracklist)(({theme}) => ({
     "&::-webkit-scrollbar": {
         display: "none"
     },
-    "-msOverflowStyle": "none",
-    "-webkit-overflow-scrolling": "auto",
 }));
 
 /**
