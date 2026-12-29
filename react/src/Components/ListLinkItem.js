@@ -1,25 +1,31 @@
 import React from "react";
 import { NavLink, useMatch } from "react-router-dom";
-import { ListItem, ListItemIcon, ListItemText } from "@mui/material";
+import ListItemButton from "@mui/material/ListItemButton";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListItemText from "@mui/material/ListItemText";
 
 const LinkListItem = (props) => {
-    const {to, text, icon, ...listItemProps} = props;
+    const { to, text, icon, ...listItemProps } = props;
 
     const renderLink = React.useMemo(
-        () => React.forwardRef((itemProps, ref) => <NavLink to={to} ref={ref} {...itemProps}/>)
-    , [to]);
+        () =>
+            React.forwardRef((itemProps, ref) => (
+                <NavLink to={to} ref={ref} {...itemProps} />
+            )),
+        [to],
+    );
 
     return (
-        <ListItem
-            button
+        <ListItemButton
             selected={!!useMatch(to)}
-            {...listItemProps} 
+            {...listItemProps}
             component={renderLink}
         >
             <ListItemIcon>{icon}</ListItemIcon>
             <ListItemText>{text}</ListItemText>
-        </ListItem>
+        </ListItemButton>
     );
-}
+};
 
 export default LinkListItem;
+
