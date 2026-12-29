@@ -67,19 +67,19 @@ const TrackViewItem = ({
         //     onMouseLeave={() => setHover(false)}
         //     spacing={1}
         // >
-        //     <Grid item zeroMinWidth>
+        //     <Grid>
         //         <Typography className={classes.trackNo} noWrap variant="body1" align="center">{trackIcon}</Typography>
         //     </Grid>
-        //     <Grid item xs zeroMinWidth>
+        //     <Grid size="grow">
         //         <Typography className={classes.name} noWrap variant="body1" align="left">{track.name}</Typography>
         //     </Grid>
-        //     <Grid item xs={3} zeroMinWidth>
+        //     <Grid size={3}>
         //         <Typography className={classes.name} noWrap variant="body1" align="left">{track.artistName}</Typography>
         //     </Grid>
-        //     <Grid item xs={3} zeroMinWidth>
+        //     <Grid size={3}>
         //         <Typography className={classes.name} noWrap variant="body1" align="left">{track.album.name}</Typography>
         //     </Grid>
-        //     <Grid item zeroMinWidth>
+        //     <Grid>
         //         <Typography className={classes.duration} noWrap variant="body1" align="right">{timeString}</Typography>
         //     </Grid>
         // </Grid>
@@ -92,7 +92,7 @@ const TrackViewItem = ({
             spacing={2}
             alignItems="center"
         >
-            <Grid xs item zeroMinWidth>
+            <Grid size="grow">
                 <StyledTrackName
                     playbackState={playbackState}
                     variant="body1"
@@ -110,7 +110,7 @@ const TrackViewItem = ({
                     {track.artistName}
                 </StyledText>
             </Grid>
-            <Grid item xs={2} zeroMinWidth>
+            <Grid size={2}>
                 <StyledText
                     playbackState={playbackState}
                     variant="body1"

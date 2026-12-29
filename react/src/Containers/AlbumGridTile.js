@@ -87,7 +87,7 @@ const AlbumGridTile = ({ album, onClick, onPlayIconClick }) => {
                 </BrowserView>
             </StyledCover>
             <Grid container direction="row">
-                <Grid item xs zeroMinWidth>
+                <Grid size="grow">
                     <StyledAlbumName variant="subtitle2" noWrap>
                         {album.name}
                     </StyledAlbumName>
@@ -96,7 +96,7 @@ const AlbumGridTile = ({ album, onClick, onPlayIconClick }) => {
                     </StyledArtistName>
                 </Grid>
                 <BrowserView>
-                    <Grid item xs="auto">
+                    <Grid size="auto">
                         <Fade in={highlight}>
                             <IconButton ref={handleRef}>
                                 <MenuIcon />

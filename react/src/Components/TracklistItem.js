@@ -75,7 +75,7 @@ const TracklistItem = ({
             justify="space-between"
             onClick={onTrackClick}
         >
-            <StyledCover item xs coverWidth={coverWidth}>
+            <StyledCover size="grow" coverWidth={coverWidth}>
                 <CoverButton src={albumCover} showButton={hover}>
                     {playbackState === "playing" ? (
                         <Pause />
@@ -84,7 +84,7 @@ const TracklistItem = ({
                     )}
                 </CoverButton>
             </StyledCover>
-            <Grid xs item ref={ref} zeroMinWidth>
+            <Grid size="grow" ref={ref}>
                 <StyledTrackName
                     playbackState={playbackState}
                     variant="body1"
@@ -102,8 +102,8 @@ const TracklistItem = ({
                     {item.track.artistName}
                 </StyledText>
             </Grid>
-            <Grid item></Grid>
-            <Grid item xs="auto" zeroMinWidth>
+            <Grid ></Grid>
+            <Grid size="auto">
                 {hover ? (
                     <StopPropagation>
                         <IconButton onClick={onRemoveClick} size="small">

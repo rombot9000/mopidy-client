@@ -52,23 +52,39 @@ const AlbumTrack = ({
             onMouseLeave={() => setHover(false)}
             spacing={1}
         >
-            <Grid item xs={1}>
-                <StyledText playbackState={playbackState} variant="body1" align="center">
+            <Grid size={1}>
+                <StyledText
+                    playbackState={playbackState}
+                    variant="body1"
+                    align="center"
+                >
                     {trackIcon}
                 </StyledText>
             </Grid>
-            <Grid item xs zeroMinWidth>
-                <StyledName playbackState={playbackState} variant="body1" align="left">
+            <Grid size="grow">
+                <StyledName
+                    playbackState={playbackState}
+                    variant="body1"
+                    align="left"
+                >
                     {track.name}
                 </StyledName>
                 {showArtist ? (
-                    <StyledText playbackState={playbackState} variant="body1" align="left">
+                    <StyledText
+                        playbackState={playbackState}
+                        variant="body1"
+                        align="left"
+                    >
                         {track.artistName}
                     </StyledText>
                 ) : null}
             </Grid>
-            <Grid item xs={2}>
-                <StyledText playbackState={playbackState} variant="body1" align="right">
+            <Grid size={2}>
+                <StyledText
+                    playbackState={playbackState}
+                    variant="body1"
+                    align="right"
+                >
                     {timeString}
                 </StyledText>
             </Grid>

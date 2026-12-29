@@ -9,7 +9,7 @@ import { useTimeString } from "Hooks";
 
 const GridContainer = (props) => <Grid {...props} container />;
 
-const GridItem = (props) => <Grid {...props} item sm={12} md={6} />;
+const GridItem = (props) => <Grid {...props} size={{ sm: 12, md: 6 }} />;
 
 const StyledRootPaper = styled(Paper)(({ theme }) => ({
     position: "absolute",

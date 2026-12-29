@@ -96,10 +96,10 @@ function MenuDrawer({open, onClose, onSettingsItemClick, onClearTracklistClick})
                 alignItems="center"
                 justify="space-between"
             >
-                <Grid item xs>
+                <Grid size="grow">
                     <StyledTypography variant="h6">Now Playing</StyledTypography>
                 </Grid>
-                <Grid item xs={1}>
+                <Grid size={1}>
                     <IconButton onClick={onClearTracklistClick} size="small">
                         <ClearTracklistIcon/>
                     </IconButton>
