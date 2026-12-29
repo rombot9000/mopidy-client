@@ -1,96 +1,108 @@
 import React from "react";
 
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 import { Typography, Paper, Grid } from "@mui/material";
 
 import AlbumTracks from "./AlbumTracks";
 import SquareImage from "Components/SquareImage";
 import { useTimeString } from "Hooks";
 
-const useStyles = makeStyles(theme => ({
-    root: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        [theme.breakpoints.down('md')]: {
-            overflowY: "scroll",
-            "&::-webkit-scrollbar": {
-                display: "none"
-            },
-            "-msOverflowStyle": "none",
-        }
+const GridContainer = (props) => <Grid {...props} container />;
+
+const GridItem = (props) => <Grid {...props} item sm={12} md={6} />;
+
+const StyledRootPaper = styled(Paper)(({ theme }) => ({
+    position: "absolute",
+    top: 0,
+    left: 0,
+    width: "100%",
+    height: "100%",
+    [theme.breakpoints.down("md")]: {
+        overflowY: "scroll",
+        "&::-webkit-scrollbar": {
+            display: "none",
+        },
+        "-msOverflowStyle": "none",
     },
-    container: {
-        spacing: 0,
-        width: "100%",
-        height: "100%",
+}));
+
+const StyledContainer = styled(GridContainer)(({ theme }) => ({
+    spacing: 0,
+    width: "100%",
+    height: "100%",
+}));
+
+const StyledCoverItem = styled(GridItem)(({ theme }) => ({
+    width: "100%",
+    maxHeight: "100%",
+}));
+
+const StyledContentItem = styled(GridItem)(({ theme }) => ({
+    width: "100%",
+    maxHeight: "100%",
+    display: "flex",
+    flexDirection: "column",
+    paddingTop: theme.spacing(1),
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(1),
+    paddingBottom: theme.spacing(2),
+}));
+
+const StyledAlbumInfo = styled(Typography)(({ theme }) => ({
+    paddingBottom: theme.spacing(1),
+    fontWeight: "lighter",
+    // fix tracklist scrolling artifact issue
+    backgroundColor: "white",
+    zIndex: 1,
+}));
+
+const StyledAlbumTracks = styled(AlbumTracks)(({ theme }) => ({
+    width: "100%",
+    [theme.breakpoints.up("md")]: {
+        flexShrink: 1,
+        overflowY: "scroll",
+        overflowX: "hidden",
+        "&::-webkit-scrollbar": {
+            display: "none",
+        },
+        "-msOverflowStyle": "none",
+        "-webkit-overflow-scrolling": "auto",
     },
-    cover: {
-        width: "100%",
-        maxHeight: "100%",
-    },
-    content: {
-        width: "100%",
-        maxHeight: "100%",
-        display: "flex",
-        flexDirection: "column",
-        paddingTop: theme.spacing(1),
-        paddingLeft: theme.spacing(2),
-        paddingRight: theme.spacing(1),
-        paddingBottom: theme.spacing(2),
-    },
-    albumInfo : {
-        paddingBottom: theme.spacing(1),
-        fontWeight: "lighter",
-        // fix tracklist scrolling artifact issue
-        backgroundColor: "white",
-        zIndex: 1,
-    },
-    tracklist: {
-        width: "100%",
-        [theme.breakpoints.up('md')]: {
-            flexShrink: 1,
-            overflowY: "scroll",
-            overflowX: "hidden",
-            "&::-webkit-scrollbar": {
-                display: "none"
-            },
-            "-msOverflowStyle": "none",
-            "-webkit-overflow-scrolling": "auto"
-        }
-    }
 }));
 
 /**
- * 
+ *
  * @param {Object} props
  * @param {import("Reducers/LibraryReducer").StoredAlbum} props.album
  */
-const AlbumDetails = ({album, ...paperProps}) => {
-
-    const classes = useStyles();
-
+const AlbumDetails = ({ album, ...paperProps }) => {
     const timeString = useTimeString(album.length);
 
     return (
-        <Paper {...paperProps} className={classes.root}>
-            <Grid container className={classes.container}>
-                <Grid item sm={12} md={6} className={classes.cover}>
-                    <SquareImage src={album.cover_uri} elevation={0} square={true}/>
-                </Grid>
-                <Grid item sm={12} md={6} className={classes.content}>
-                        <Typography variant="subtitle1">{album.artistName}</Typography>
-                        <Typography variant="h5">{album.name}</Typography>
-                        <Typography className={classes.albumInfo} variant="subtitle1">
-                            Released {album.year} | {album.track_uris.length} Tracks | {timeString}
-                        </Typography>
-                        <AlbumTracks className={classes.tracklist} album={album}/>
-                </Grid>
-            </Grid>
-        </Paper>
+        <StyledRootPaper {...paperProps}>
+            <StyledContainer>
+                <StyledCoverItem>
+                    <SquareImage
+                        src={album.cover_uri}
+                        elevation={0}
+                        square={true}
+                    />
+                </StyledCoverItem>
+                <StyledContentItem>
+                    <Typography variant="subtitle1">
+                        {album.artistName}
+                    </Typography>
+                    <Typography variant="h5">{album.name}</Typography>
+                    <StyledAlbumInfo variant="subtitle1">
+                        Released {album.year} | {album.track_uris.length} Tracks
+                        | {timeString}
+                    </StyledAlbumInfo>
+                    <StyledAlbumTracks album={album} />
+                </StyledContentItem>
+            </StyledContainer>
+        </StyledRootPaper>
     );
 };
 
 export default AlbumDetails;
+

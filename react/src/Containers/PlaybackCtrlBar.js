@@ -1,9 +1,8 @@
 import React from "react";
 import { connect } from "react-redux";
 
-import { makeStyles } from "@mui/styles";
-import { Typography } from "@mui/material";
-import { AppBar, Toolbar, Box, ButtonGroup } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import { AppBar, Toolbar, Box, ButtonGroup, Typography } from "@mui/material";
 import { PlayArrow, Pause, SkipNext, SkipPrevious } from "@mui/icons-material";
 
 import { PlaybackButton } from "Components";
@@ -15,65 +14,99 @@ import PlaybackPositionBar from "./PlaybackPositionBar";
 
 const NoTextSelection = styledNoTextSelection(Typography);
 
-const useStyles = makeStyles(theme => ({
-    appbar: {
-        top: 'auto',
-        bottom: 0,
-    },
-    track: {
-        fontWeight: "normal"
-    },
-    artist: {
-        fontWeight: "normal"
-    },
-    slider: {
-        position: "absolute",
-        top: 0,
-        transform: "translate(0,-100%)",
-        padding: theme.spacing(0, 0.5),
-        width: "100%",
-        height: theme.spacing(0.5),
-        zIndex: theme.zIndex["appBar"],
-    },
-    restrictSize: {
-        overflowX: "hidden"
-    },
+const StyledAppBar = styled(AppBar)(({ theme }) => ({
+    top: "auto",
+    bottom: 0,
 }));
 
-const PlaybackCtrlBar = React.forwardRef(({ onNext, onPrev, onPlay, playbackState, playbackTrack, ...appBarProps }, ref) => {
-    const classes = useStyles();
-    return (
-        <AppBar {...appBarProps} ref={ref} position="fixed" color="primary" className={classes.appbar}>
-            <div className={classes.slider}>
-                <PlaybackPositionBar/>
-            </div>
-            <Toolbar >
-                <ButtonGroup>
-                    <PlaybackButton onClick={onPrev}>
-                        <SkipPrevious/>
-                    </PlaybackButton>
-                    <PlaybackButton onClick={onPlay}>
-                        {playbackState === "playing" ? <Pause/> : <PlayArrow/>}
-                    </PlaybackButton>
-                    <PlaybackButton onClick={onNext}>
-                        <SkipNext/>
-                    </PlaybackButton>
-                </ButtonGroup>
-                <Box flexGrow={2} className={classes.restrictSize}>
-                    <NoTextSelection className={classes.track} variant="subtitle1" color="inherit" noWrap>{playbackTrack.name}</NoTextSelection>
-                    <NoTextSelection className={classes.artist} variant="subtitle2" color="inherit" noWrap>{playbackTrack.artistName}</NoTextSelection>
-                </Box>
-            </Toolbar>
-        </AppBar>
-    );
-});
+const StyledTrack = styled(NoTextSelection)(({ theme }) => ({
+    fontWeight: "normal",
+}));
+
+const StyledArtist = styled(NoTextSelection)(({ theme }) => ({
+    fontWeight: "normal",
+}));
+
+const StyledSlider = styled('div')(({ theme }) => ({
+    position: "absolute",
+    top: 0,
+    transform: "translate(0,-100%)",
+    padding: theme.spacing(0, 0.5),
+    width: "100%",
+    height: theme.spacing(0.5),
+    zIndex: theme.zIndex["appBar"],
+}));
+
+const StyledBox = styled(Box)(({ theme }) => ({
+    overflowX: "hidden",
+}));
+
+const PlaybackCtrlBar = React.forwardRef(
+    (
+        {
+            onNext,
+            onPrev,
+            onPlay,
+            playbackState,
+            playbackTrack,
+            ...appBarProps
+        },
+        ref,
+    ) => {
+        return (
+            <StyledAppBar
+                {...appBarProps}
+                ref={ref}
+                position="fixed"
+                color="primary"
+            >
+                <StyledSlider>
+                    <PlaybackPositionBar />
+                </StyledSlider>
+                <Toolbar>
+                    <ButtonGroup>
+                        <PlaybackButton onClick={onPrev}>
+                            <SkipPrevious />
+                        </PlaybackButton>
+                        <PlaybackButton onClick={onPlay}>
+                            {playbackState === "playing" ? (
+                                <Pause />
+                            ) : (
+                                <PlayArrow />
+                            )}
+                        </PlaybackButton>
+                        <PlaybackButton onClick={onNext}>
+                            <SkipNext />
+                        </PlaybackButton>
+                    </ButtonGroup>
+                    <StyledBox flexGrow={2}>
+                        <StyledTrack
+                            variant="subtitle1"
+                            color="inherit"
+                            noWrap
+                        >
+                            {playbackTrack.name}
+                        </StyledTrack>
+                        <StyledArtist
+                            variant="subtitle2"
+                            color="inherit"
+                            noWrap
+                        >
+                            {playbackTrack.artistName}
+                        </StyledArtist>
+                    </StyledBox>
+                </Toolbar>
+            </StyledAppBar>
+        );
+    },
+);
 
 /**
- * @param {import("Reducers").State} state 
+ * @param {import("Reducers").State} state
  */
 const mapStateToProps = (state) => ({
     playbackState: state.playback.state,
-    playbackTrack: selectPlaybackTrack(state)
+    playbackTrack: selectPlaybackTrack(state),
 });
 
 const mapDispatchToProps = (dispatch) => ({
@@ -83,7 +116,13 @@ const mapDispatchToProps = (dispatch) => ({
 });
 
 const options = {
-    forwardRef: true
-}
+    forwardRef: true,
+};
 
-export default connect(mapStateToProps, mapDispatchToProps, null, options)(PlaybackCtrlBar);
+export default connect(
+    mapStateToProps,
+    mapDispatchToProps,
+    null,
+    options,
+)(PlaybackCtrlBar);
+

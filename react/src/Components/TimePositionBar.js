@@ -1,13 +1,11 @@
 import React from "react";
 
 import { useTheme } from "@mui/material";
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 
-const useStyles = makeStyles(theme => ({
-    root: {
+const StyledOuterDiv = styled('div')(({theme}) => ({
         width: "100%",
         height: "100%"
-    }
 }));
 
 /** 
@@ -23,8 +21,6 @@ const useStyles = makeStyles(theme => ({
  * @param {OnPositonClick} props.onPositionClick
  */
 const TimePositionBar = ({state, position, length,  onPositionClick}) => {
-    const classes = useStyles();
-
     /** @type {React.Ref<SVGAnimateElement>} */
     const animationRef = React.useRef(null);
     // start/stop animation
@@ -60,7 +56,7 @@ const TimePositionBar = ({state, position, length,  onPositionClick}) => {
     const end = 100;
 
     return (
-        <div onClick={handleClick} className={classes.root}>
+        <StyledOuterDiv onClick={handleClick}>
             <svg width="100%" height="100%" style={{display: "block"}}>
                 <rect x="0" y="0" width="100%" height="100%" fill={backgroundColor}/>
                 <rect x="0" y="0" width={`${start}%`} height="100%" fill={fillColor}>
@@ -74,7 +70,7 @@ const TimePositionBar = ({state, position, length,  onPositionClick}) => {
                     />
                 </rect>
             </svg>
-        </div>
+        </StyledOuterDiv>
     );
 }
 

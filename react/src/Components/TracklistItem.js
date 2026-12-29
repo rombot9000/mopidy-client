@@ -1,7 +1,7 @@
 import React from "react";
 
 import { Grid, IconButton, Typography } from "@mui/material";
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 import { PlayArrowRounded, Pause, Clear } from "@mui/icons-material";
 
 import CoverButton from "./CoverButton";
@@ -11,23 +11,23 @@ import useHeight from "Hooks/useHeight";
 import useScrollToIfActive from "Hooks/useScrollToIfActive";
 import StopPropagation from "./StopPropagation";
 
-const useStyles = makeStyles({
-    cover: {
-        maxWidth: props => props.coverWidth
-    },
-    trackName: {
-        fontWeight: props => props.playbackState === "stopped" ? "normal" : "bolder"
-    },
-    text: {
-        fontWeight: props => props.playbackState === "stopped" ? "lighter" : "normal"
-    }
-});
+const StyledCover = styled(Grid)(({ coverWidth }) => ({
+    maxWidth: coverWidth,
+}));
+
+const StyledTrackName = styled(Typography)(({ playbackState }) => ({
+    fontWeight: playbackState === "stopped" ? "normal" : "bolder",
+}));
+
+const StyledText = styled(Typography)(({ playbackState }) => ({
+    fontWeight: playbackState === "stopped" ? "lighter" : "normal",
+}));
 
 /**
- * 
+ *
  * @typedef TracklistItemProps
  * @property {import("Reducers/TracklistReducer").StoredTracklistItem} props.item
- * @property {string} props.albumCover 
+ * @property {string} props.albumCover
  * @property {import("Reducers/PlaybackReducer").MopdiyPlaybackState} props.playbackState
  * @property {number} props.playbackTimePosition
  * @property {Function} props.onTrackClick
@@ -36,21 +36,32 @@ const useStyles = makeStyles({
  */
 
 /**
- * 
- * @param {TracklistItemProps} props 
- * @returns 
+ *
+ * @param {TracklistItemProps} props
+ * @returns
  */
-const TracklistItem = ({item, albumCover, playbackState, playbackTimePosition, onTrackClick, onRemoveClick, scrollToIfActive, dispatch, ...gridProps}) => {
-
+const TracklistItem = ({
+    item,
+    albumCover,
+    playbackState,
+    playbackTimePosition,
+    onTrackClick,
+    onRemoveClick,
+    scrollToIfActive,
+    dispatch,
+    ...gridProps
+}) => {
     const [hover, setHover] = React.useState(false);
 
-    const timeString = useFormatedTime(item.track.length, playbackState, playbackTimePosition);
+    const timeString = useFormatedTime(
+        item.track.length,
+        playbackState,
+        playbackTimePosition,
+    );
 
     const ref = React.useRef(null);
     const coverWidth = useHeight(ref);
     useScrollToIfActive(ref, playbackState);
-
-    const classes = useStyles({playbackState, coverWidth});
 
     return (
         <Grid
@@ -64,32 +75,55 @@ const TracklistItem = ({item, albumCover, playbackState, playbackTimePosition, o
             justify="space-between"
             onClick={onTrackClick}
         >
-            <Grid item xs className={classes.cover}>
-               <CoverButton
-                src={albumCover}
-                showButton={hover}
-                >
-                    {playbackState === "playing" ? <Pause/> : <PlayArrowRounded/>}
+            <StyledCover item xs coverWidth={coverWidth}>
+                <CoverButton src={albumCover} showButton={hover}>
+                    {playbackState === "playing" ? (
+                        <Pause />
+                    ) : (
+                        <PlayArrowRounded />
+                    )}
                 </CoverButton>
-            </Grid>
+            </StyledCover>
             <Grid xs item ref={ref} zeroMinWidth>
-                <Typography className={classes.trackName} variant="body1" align="left" noWrap>{item.track.name}</Typography>
-                <Typography className={classes.text} variant="body1" align="left" noWrap>{item.track.artistName}</Typography>
+                <StyledTrackName
+                    playbackState={playbackState}
+                    variant="body1"
+                    align="left"
+                    noWrap
+                >
+                    {item.track.name}
+                </StyledTrackName>
+                <StyledText
+                    playbackState={playbackState}
+                    variant="body1"
+                    align="left"
+                    noWrap
+                >
+                    {item.track.artistName}
+                </StyledText>
             </Grid>
-            <Grid item>
-                
-            </Grid>
-            <Grid item xs="auto" zeroMinWidth>{hover ? 
-                <StopPropagation>
-                    <IconButton onClick={onRemoveClick} size="small">
-                        <Clear/>
-                    </IconButton>
-                </StopPropagation>
-                :
-                <Typography className={classes.text} variant="body1" align="right" noWrap>{timeString}</Typography>}
+            <Grid item></Grid>
+            <Grid item xs="auto" zeroMinWidth>
+                {hover ? (
+                    <StopPropagation>
+                        <IconButton onClick={onRemoveClick} size="small">
+                            <Clear />
+                        </IconButton>
+                    </StopPropagation>
+                ) : (
+                    <StyledText
+                        playbackState={playbackState}
+                        variant="body1"
+                        align="right"
+                        noWrap
+                    >
+                        {timeString}
+                    </StyledText>
+                )}
             </Grid>
         </Grid>
     );
-}
+};
 
 export default TracklistItem;
+

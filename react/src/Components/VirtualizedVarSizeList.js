@@ -3,16 +3,14 @@ import React from "react";
 import { VariableSizeList, areEqual } from "react-window";
 import AutoSizer from "react-virtualized-auto-sizer";
 
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 
-const useStyles = makeStyles(theme => ({
-    list: {
-        overflowY: "scroll",
-        "&::-webkit-scrollbar": {
-            display: "none"
-        },
-        "-msOverflowStyle": "none",
-    }
+const StyledVarSizeList = styled(VariableSizeList)(({ theme }) => ({
+    overflowY: "scroll",
+    "&::-webkit-scrollbar": {
+        display: "none",
+    },
+    "-msOverflowStyle": "none",
 }));
 
 /**
@@ -29,32 +27,36 @@ const useStyles = makeStyles(theme => ({
  * @param {ItemRenderFunction} props.itemRenderFunction
  * @param {"full"|"auto"} props.autoSizerProps
  */
-const VirtualizedVarSizedList = ({itemData, itemHeight, itemRenderFunction, ...autoSizerProps}) => {
-
-    const classes = useStyles();
-
-    const getItemSize = index => {
+const VirtualizedVarSizedList = ({
+    itemData,
+    itemHeight,
+    itemRenderFunction,
+    ...autoSizerProps
+}) => {
+    const getItemSize = (index) => {
         return itemHeight;
     };
 
     return (
         <AutoSizer
             {...autoSizerProps}
-            defaultHeight={itemData.length ? itemHeight*itemData.length : 0}
-        >{({width,height}) => (
-            <VariableSizeList
-                className={classes.list}
-                height={height ? height : itemHeight*itemData.length}
-                width={width}
-                itemData={itemData}
-                itemCount={itemData.length}
-                itemSize={getItemSize}
-                overscanCount={10}
-            >
-                {React.memo(itemRenderFunction, areEqual)}
-            </VariableSizeList>
-        )}</AutoSizer>
+            defaultHeight={itemData.length ? itemHeight * itemData.length : 0}
+        >
+            {({ width, height }) => (
+                <StyledVarSizeList
+                    height={height ? height : itemHeight * itemData.length}
+                    width={width}
+                    itemData={itemData}
+                    itemCount={itemData.length}
+                    itemSize={getItemSize}
+                    overscanCount={10}
+                >
+                    {React.memo(itemRenderFunction, areEqual)}
+                </StyledVarSizeList>
+            )}
+        </AutoSizer>
     );
-}
+};
 
 export default VirtualizedVarSizedList;
+

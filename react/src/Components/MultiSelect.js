@@ -1,20 +1,18 @@
 import React from "react";
 
 import { Select, Input, MenuItem } from "@mui/material";
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 
 import { useReadableString } from "Hooks";
 
-const useStyles = makeStyles(theme => ({
-    select: {
-        maxWidth: "100%"
-    }
+const StyledSelect = styled(Select)(({ theme }) => ({
+    maxWidth: "100%",
 }));
 
 /**
  * @callback SelectCallback
  * @param {string[]} Selection
- * @returns {void} 
+ * @returns {void}
  */
 
 /**
@@ -23,17 +21,14 @@ const useStyles = makeStyles(theme => ({
  * @param {string[]} props.selection
  * @param {SelectCallback} props.onSelect
  */
-const Multiselect = ({options, selection, onSelect}) => {
-    
-    const classes = useStyles();
-
+const Multiselect = ({ options, selection, onSelect }) => {
     // For the rare case that the selection holds values not included in the options array
-    const filteredSelection = selection.filter(s => options.includes(s));
+    const filteredSelection = selection.filter((s) => options.includes(s));
     //console.log(filteredSelection);
-    
+
     // sort options
-    const rSelection = [...filteredSelection].reverse()
-    options.sort((a,b) => rSelection.indexOf(b)-rSelection.indexOf(a));
+    const rSelection = [...filteredSelection].reverse();
+    options.sort((a, b) => rSelection.indexOf(b) - rSelection.indexOf(a));
 
     // get readable options
     const readableOptions = useReadableString(options);
@@ -42,18 +37,20 @@ const Multiselect = ({options, selection, onSelect}) => {
     //console.log(readableOptions, readableValues);
 
     return (
-        <Select
-            className={classes.select}
+        <StyledSelect
             multiple
             value={selection}
-            onChange={event => onSelect(event.target.value)}
-            input={<Input placeholder="Select sort keys..."/>}
+            onChange={(event) => onSelect(event.target.value)}
+            input={<Input placeholder="Select sort keys..." />}
         >
-            {options.map( (key,i) =>
-                <MenuItem key={key} value={key}>{readableOptions[i]}</MenuItem>
-            )}
-        </Select>
+            {options.map((key, i) => (
+                <MenuItem key={key} value={key}>
+                    {readableOptions[i]}
+                </MenuItem>
+            ))}
+        </StyledSelect>
     );
 };
 
 export default Multiselect;
+

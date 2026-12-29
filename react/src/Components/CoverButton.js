@@ -1,31 +1,22 @@
 import React from "react";
 
-import { Paper} from "@mui/material";
-import { makeStyles } from "@mui/styles";
+import { Paper } from "@mui/material";
+import { styled } from "@mui/material/styles";
 import SquareImage from "./SquareImage";
 
+const StyledCover = styled(SquareImage)({
+    position: "relative",
+});
 
-const useStyles = makeStyles({
-    cover: {
-        position: "relative"
-    },
-    iconBox: {
-        position: "absolute",
-        left: "50%",
-        top: "50%",
-        transform: "translate(-50%, -50%)",
-        width: "100%",
-        height: "100%",
-        backgroundColor: "black",
-        opacity: "0.3"
-    },
-    icon: {
-        position: "absolute",
-        left: "50%",
-        top: "50%",
-        transform: "translate(-50%, -50%)",
-        color: "white"
-    }
+const StyledIconBox = styled(Paper)({
+    position: "absolute",
+    left: "50%",
+    top: "50%",
+    transform: "translate(-50%, -50%)",
+    width: "100%",
+    height: "100%",
+    backgroundColor: "black",
+    opacity: "0.3",
 });
 
 /**
@@ -34,22 +25,27 @@ const useStyles = makeStyles({
  * @param {boolean} props.showButton
  * @param {JSX.Element} props.children
  */
-const CoverButton = ({src, showButton, children}) => {
-    const classes = useStyles();
-
+const CoverButton = ({ src, showButton, children }) => {
     return (
-        <SquareImage src={src} className={classes.cover} elevation={1}>
-            { !showButton ? undefined :
+        <StyledCover src={src} elevation={1}>
+            {!showButton ? undefined : (
                 <React.Fragment>
-                    <Paper className={classes.iconBox} elevation={0}/>
+                    <StyledIconBox elevation={0} />
                     {React.cloneElement(children, {
-                        className: classes.icon,
-                        fontSize: "large" 
+                        style: {
+                            position: "absolute",
+                            left: "50%",
+                            top: "50%",
+                            transform: "translate(-50%, -50%)",
+                            color: "white",
+                        },
+                        fontSize: "large",
                     })}
                 </React.Fragment>
-            }
-        </SquareImage>
+            )}
+        </StyledCover>
     );
 };
 
 export default CoverButton;
+

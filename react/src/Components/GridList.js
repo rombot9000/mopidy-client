@@ -1,17 +1,15 @@
 import React from "react";
 
 import { Grid, Divider} from "@mui/material";
-import { makeStyles } from "@mui/styles";
+import { styled } from "@mui/material/styles";
 
-const useStyles = makeStyles({
-    topDivider: {
+const StyledTopDivider = styled(Grid)({
         //backgroundColor: "white",
         backgroundImage: "linear-gradient(to bottom, rgba(255,255,255,1), rgba(255,255,255,1), rgba(255,255,255,0.75))",
         position: "sticky",
         top: 0,
         zIndex: 1,
-    }
-})
+});
 
 /**
  * @param {Object} props 
@@ -19,13 +17,11 @@ const useStyles = makeStyles({
  * @param {import("@mui/material").GridProps} props.gridProps
  */
 const GridList = ({children, divider, ...gridProps}) => {
-    const classes = useStyles();
-
     return (
         <Grid container
             {...gridProps}
         >
-            {divider ? (<Grid item className={classes.topDivider} xs={12}><Divider/></Grid>) : null}
+            {divider ? (<StyledTopDivider item xs={12}><Divider/></StyledTopDivider>) : null}
             {React.Children.map(children, child => 
                 <React.Fragment>
                     <Grid item xs={12}>{child}</Grid>

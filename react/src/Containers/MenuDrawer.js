@@ -2,8 +2,8 @@ import React from "react";
 
 import { connect } from "react-redux";
 
-import { makeStyles } from "@mui/styles";
-import { Drawer, List, ListItem, ListItemIcon, ListItemText, Divider, Typography, IconButton, Grid } from "@mui/material";
+import { styled } from "@mui/material/styles";
+import { Drawer, List, ListItem, ListItemIcon, ListItemText, Divider, Typography, IconButton, Grid, Paper } from "@mui/material";
 import {
     QueueMusic as PlaylistIcon,
     MusicNote as TracksIcon,
@@ -18,44 +18,45 @@ import Tracklist from "./Tracklist";
 
 import { ViewActions, TracklistActions } from "Actions";
 
-const useStyles = makeStyles(theme => ({
-    paper: {
-        [theme.breakpoints.up('sm')]: {
-            width: theme.breakpoints.values.sm - 56,
-        },
-        [theme.breakpoints.down('sm')]: {
-            width: `calc(100% - 56px)`,
-        },
-        maxHeight: "100%",
-        overflow: "hidden",
-        display: "flex",
-        flexDirection: "column",
+const StyledPaper = styled(Paper)(({theme}) => ({
+    [theme.breakpoints.up('sm')]: {
+        width: theme.breakpoints.values.sm - 56,
     },
-    list: {
-        width: "100%",
-        maxHeight: "100%",
-        flexShrink: 0
+    [theme.breakpoints.down('sm')]: {
+        width: `calc(100% - 56px)`,
     },
-    text: {
-        paddingLeft: theme.spacing(2),
-        paddingRight: theme.spacing(1),
-        paddingBottom: theme.spacing(1),
-        fontWeight: "normal"
+    maxHeight: "100%",
+    overflow: "hidden",
+    display: "flex",
+    flexDirection: "column",
+}));
+
+const StyledList = styled(List)(({theme}) => ({
+    width: "100%",
+    maxHeight: "100%",
+    flexShrink: 0
+}));
+
+const StyledTypography = styled(Typography)(({theme}) => ({
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(1),
+    paddingBottom: theme.spacing(1),
+    fontWeight: "normal"
+}));
+
+const StyledTracklist = styled(Tracklist)(({theme}) => ({
+    width: "100%",
+    flexShrink: 1,
+    paddingLeft: theme.spacing(2),
+    paddingRight: theme.spacing(1),
+    paddingBottom: theme.spacing(2),
+    overflowY: "scroll",
+    overflowX: "hidden",
+    "&::-webkit-scrollbar": {
+        display: "none"
     },
-    tracklist : {
-        width: "100%",
-        flexShrink: 1,
-        paddingLeft: theme.spacing(2),
-        paddingRight: theme.spacing(1),
-        paddingBottom: theme.spacing(2),
-        overflowY: "scroll",
-        overflowX: "hidden",
-        "&::-webkit-scrollbar": {
-            display: "none"
-        },
-        "-msOverflowStyle": "none",
-        "-webkit-overflow-scrolling": "auto",
-    }
+    "-msOverflowStyle": "none",
+    "-webkit-overflow-scrolling": "auto",
 }));
 
 /**
@@ -67,17 +68,13 @@ const useStyles = makeStyles(theme => ({
  */
 function MenuDrawer({open, onClose, onSettingsItemClick, onClearTracklistClick}) {
 
-    const classes = useStyles();
-
     return (
         <Drawer
             open={open}
             onClose={onClose}
-            PaperProps={{
-                className: classes.paper
-            }}
+            slots={{ paper: StyledPaper }}
         >
-            <List className={classes.list}>
+            <StyledList>
                 <ListItem>
                     <ListItemText disableTypography>
                         <Typography variant="h5">Mopidy</Typography>
@@ -94,7 +91,7 @@ function MenuDrawer({open, onClose, onSettingsItemClick, onClearTracklistClick})
                     <ListItemText>Settings</ListItemText>
                 </ListItem>
                 <Divider/>
-            </List>
+            </StyledList>
             {/* TODO: fix vertival placement of clear icon */}
             <Grid container
                 direction="row"
@@ -102,7 +99,7 @@ function MenuDrawer({open, onClose, onSettingsItemClick, onClearTracklistClick})
                 justify="space-between"
             >
                 <Grid item xs>
-                    <Typography className={classes.text} variant="h6">Now Playing</Typography>
+                    <StyledTypography variant="h6">Now Playing</StyledTypography>
                 </Grid>
                 <Grid item xs={1}>
                     <IconButton onClick={onClearTracklistClick} size="small">
@@ -110,7 +107,7 @@ function MenuDrawer({open, onClose, onSettingsItemClick, onClearTracklistClick})
                     </IconButton>
                 </Grid>
             </Grid>
-            <Tracklist className={classes.tracklist} scrollToActive/>
+            <StyledTracklist scrollToActive/>
         </Drawer>
     );
 }
