@@ -37,7 +37,7 @@ const StyledPaper = styled(Paper)(({ theme }) => ({
     [theme.breakpoints.down("sm")]: {
         width: `calc(100% - 56px)`,
     },
-    maxHeight: "100%",
+    height: "100%",
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
