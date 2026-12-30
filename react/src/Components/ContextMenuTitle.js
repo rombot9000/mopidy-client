@@ -15,4 +15,7 @@ const ContextMenuTitle = React.forwardRef((props, ref) => {
     );
 });
 
+// Keep keyboard focus on the menu actions.
+ContextMenuTitle.muiSkipListHighlight = true;
+
 export default ContextMenuTitle;
