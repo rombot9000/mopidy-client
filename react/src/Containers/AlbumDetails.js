@@ -18,6 +18,10 @@ const StyledRootPaper = styled(Paper)(({ theme }) => ({
     width: "100%",
     height: "100%",
     [theme.breakpoints.down("md")]: {
+        position: "relative",
+        top: "auto",
+        left: "auto",
+        height: "auto",
         overflowY: "scroll",
         "&::-webkit-scrollbar": {
             display: "none",
@@ -29,6 +33,9 @@ const StyledContainer = styled(GridContainer)(({ theme }) => ({
     spacing: 0,
     width: "100%",
     height: "100%",
+    [theme.breakpoints.down("md")]: {
+        height: "auto",
+    },
 }));
 
 const StyledCoverItem = styled(GridItem)(({ theme }) => ({
