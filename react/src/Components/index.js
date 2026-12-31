@@ -3,7 +3,7 @@ import MsgSnackBar from "./MsgSnackBar";
 import ResponsiveGrid from "./ResponsiveGrid";
 import GridList from "./GridList";
 import VirtualizedList from "./VirtualizedList";
-import VirtualizedVarSizeList from "./VirtualizedVarSizeList.js";
+import VirtualizedVarSizeList from "./VirtualizedVarSizeList";
 import ListLinkItem from "./ListLinkItem";
 import PlaybackButton from "./PlaybackButton";
 import TimePositionBar from "./TimePositionBar";
