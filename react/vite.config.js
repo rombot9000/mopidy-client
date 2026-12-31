@@ -6,4 +6,7 @@ export default defineConfig({
     build: {
         outDir: "../mopidy_material_client/public",
     },
+    resolve: {
+        tsconfigPaths: true,
+    },
 });
